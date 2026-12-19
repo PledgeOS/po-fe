@@ -1,5 +1,3 @@
-## README
-
 # PledgeOS
 
 > **Open-source collateral-backed lending infrastructure built on Stellar.**
@@ -186,14 +184,18 @@ Contributions are welcome. Open an issue before large changes, include tests for
 
 PledgeOS is software infrastructure, not legal, financial, lending, custody, or compliance advice. Pawn and collateral-backed lending are regulated differently across jurisdictions. Operators are responsible for determining applicable requirements and obtaining appropriate reviews before use.
 
+## License
+
+To be determined.
+
 
 ## Package Scope
 
-Build off-chain application services: identity and roles, customer and operator records, collateral metadata, appraisal and custody workflows, versioned offers, loan lifecycle orchestration, payments, indexing, notifications, audit logs, and integrations. The backend must not custody wallet secrets or bypass contract authorization.
+Build the customer and operator experience: onboarding, collateral records, appraisals, loan offers, wallet connection, funding, repayments, maturity, settlement, collateral release, disputes, audit history, and administration. Financial status must reflect backend-confirmed and chain-confirmed state.
 
 ## Technology
 
-**NestJS, TypeScript, PostgreSQL, Prisma, Stellar SDK, Soroban RPC, background jobs, OpenAPI, Jest, and Docker.**
+**Next.js, React, TypeScript, Tailwind CSS, Stellar Wallets Kit, API client, Playwright, and Vitest.**
 
 ## Prerequisites
 
