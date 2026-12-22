@@ -56,6 +56,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             {children}
           </main>
         </div>
+        {children}
       </body>
     </html>
   );
