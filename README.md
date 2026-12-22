@@ -216,6 +216,17 @@ Build the customer and operator experience: onboarding, collateral records, appr
 6. Use Stellar testnet for wallet and contract integration.
 7. Never use production credentials or real customer data in local development.
 
+### Frontend app
+
+From the repository root, install dependencies and start the Next.js development server:
+
+```bash
+npm install
+npm run dev
+```
+
+Run `npm run lint`, `npm run typecheck`, and `npm run build` to validate changes.
+
 ## Development Rules
 
 - Keep KYC data, identity documents, collateral images, appraisal evidence, and physical custody details off-chain.
