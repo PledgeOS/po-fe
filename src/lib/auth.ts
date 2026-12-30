@@ -4,7 +4,7 @@ export type SessionUser = {
   id: string;
   email: string;
   name: string;
-  role: "customer" | "operator" | "admin";
+  role: "customer" | "operator" | "reviewer" | "admin";
 };
 
 export type Session = {

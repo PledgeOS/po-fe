@@ -3,18 +3,23 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+import type { UserRole } from "@/types/domain";
+import { navItemsForRole } from "@/lib/permissions";
 
-const NAV_ITEMS = [
+type AppNavProps = {
+  role?: UserRole | null;
+  userEmail?: string | null;
+};
+
+const PUBLIC_NAV = [
   { href: "/", label: "Home" },
-  { href: "/customer/dashboard", label: "Customer" },
-  { href: "/operator/dashboard", label: "Operator" },
-  { href: "/reviewer/dashboard", label: "Reviewer" },
-  { href: "/admin/dashboard", label: "Admin" },
+  { href: "/sign-in", label: "Sign in" },
 ];
 
-export function AppNav() {
+export function AppNav({ role = null, userEmail = null }: AppNavProps) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const items = role ? navItemsForRole(role) : PUBLIC_NAV;
 
   return (
     <header className="border-b border-border bg-surface">
@@ -36,7 +41,7 @@ export function AppNav() {
           aria-label="Primary"
           className={`${open ? "flex" : "hidden"} absolute left-0 top-14 z-40 w-full flex-col gap-1 border-b border-border bg-surface p-4 md:static md:flex md:w-auto md:flex-row md:items-center md:gap-2 md:border-0 md:p-0`}
         >
-          {NAV_ITEMS.map((item) => {
+          {items.map((item) => {
             const active = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
             return (
               <Link
@@ -54,6 +59,12 @@ export function AppNav() {
               </Link>
             );
           })}
+          {role ? (
+            <span className="hidden rounded-[var(--radius-md)] border border-border px-2.5 py-1.5 text-xs font-medium capitalize text-muted-foreground md:inline-flex">
+              {role}
+            </span>
+          ) : null}
+          {userEmail ? <span className="px-3 py-2 text-xs text-muted-foreground md:px-1">{userEmail}</span> : null}
         </nav>
       </div>
     </header>
